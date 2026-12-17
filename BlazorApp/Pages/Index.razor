@@ -1,0 +1,64 @@
+﻿@page "/"
+
+@using IgniteUI.Blazor.Controls
+@inject IIgniteUIBlazor IgniteUIBlazor;
+
+@code {
+    private List<SaleInfo> DataSource;
+    private Random Rand = new Random();
+    public IgbDataGrid DataGridRef;
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        IgbDataGridModule.Register(IgniteUIBlazor);
+        GenerateData();
+    }
+
+    public void GenerateData()
+    {
+        var sales = new List<SaleInfo>();
+
+        for (var i = 0; i < 10; i++)
+        {
+            var item = new SaleInfo()
+            {
+                OrderDate = DateTime.Today.AddDays(i),
+                ProductID = 1001 + i,
+                ProductName = "Item" + i,
+                Price = 100 * i,
+            };
+            sales.Add(item);
+        }
+
+        this.DataSource = sales;
+    }
+
+    public class SaleInfo
+    {
+        public string ProductName { get; set; }
+        public DateTime OrderDate { get; set; }
+        public double ProductID { get; set; }
+        public double Price { get; set; }
+    }
+
+    private void TestClick(string name)
+    {
+    }
+}
+
+<IgbDataGrid Height="100%"
+          Width="100%"
+          @ref="DataGridRef"
+          DataSource="DataSource"
+          AutoGenerateColumns="false" >
+    <IgbTemplateColumn Field="MyColumn" HeaderText="" Width="100">
+        <Template>
+            <button @onclick="@(() => TestClick((context.RowItem as SaleInfo).ProductName))">Button</button>
+        </Template>
+    </IgbTemplateColumn>
+    <IgbNumericColumn Field="ProductID" HeaderText="Product ID" />
+    <IgbTextColumn Field="ProductName" HeaderText="Product Name" />
+    <IgbNumericColumn Field="Price" HeaderText="Price"  />
+    <IgbDateTimeColumn Field="OrderDate" HeaderText="Order Date" />
+</IgbDataGrid>
